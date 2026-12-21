@@ -10,7 +10,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine
 COPY --from=build --chown=nginx:root /app/dist /usr/share/nginx/html
 COPY --chown=nginx:root default.conf /etc/nginx/conf.d/default.conf
 USER root
