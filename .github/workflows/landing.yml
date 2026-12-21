@@ -1,0 +1,29 @@
+name: Landing deployment checks
+on:
+  pull_request:
+    branches: [landing]
+  push:
+    branches: [landing]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - name: Audit landing dependencies
+        working-directory: .
+        run: npm audit --audit-level=high
+      - name: Verify the production image
+        run: |
+          docker build --tag landing-check .
+          docker run --detach --name landing-check --publish 127.0.0.1:8080:8080 landing-check
+          trap 'docker logs landing-check; docker rm -f landing-check' EXIT
+          test "$(docker exec landing-check id -u)" -ne 0
+          curl --retry 8 --retry-delay 1 --retry-all-errors --max-time 3 --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/
+          test "$(curl --fail --silent http://127.0.0.1:8080/healthz)" = ok
+          curl --fail --silent http://127.0.0.1:8080/en/ > /dev/null
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/missing-resource.js)" = 404

@@ -121,7 +121,7 @@ minimatch.unescape('\\\\[foo\\\\].js');
 <style>
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
     gap: 1.5rem;
   }
 
@@ -132,6 +132,6 @@ minimatch.unescape('\\\\[foo\\\\].js');
   }
 
   @media (max-width: 768px) {
-    .examples-grid { grid-template-columns: 1fr; }
+    .examples-grid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
