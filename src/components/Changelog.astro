@@ -94,6 +94,8 @@ const typeLabels: Record<string, string> = t.typeLabels;
 
   .timeline-content {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding-bottom: var(--space-lg);
   }
 
@@ -138,6 +140,7 @@ const typeLabels: Record<string, string> = t.typeLabels;
   }
 
   .version-highlights { margin-bottom: .75rem; }
+  .version-highlights .chip { max-width: 100%; white-space: normal; }
 
   .version-changes li {
     display: flex;

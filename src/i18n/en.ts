@@ -27,7 +27,7 @@ export const en: Translations = {
     langToggleAria: 'Versión en español',
   },
   hero: {
-    badge: 'v0.4.0 live on npm',
+    badge: 'v0.4.1 live on npm',
     subtitle1: 'Drop-in replacement for minimatch.',
     subtitle2: 'Up to 36x faster. Zero vulnerabilities.',
     copyAria: 'Copy install command',

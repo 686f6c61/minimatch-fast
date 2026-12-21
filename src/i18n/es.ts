@@ -34,7 +34,7 @@ export const es = {
     langToggleAria: 'Versión en inglés',
   },
   hero: {
-    badge: 'v0.4.0 disponible en npm',
+    badge: 'v0.4.1 disponible en npm',
     subtitle1: 'Alternativa directa a minimatch.',
     subtitle2: 'Hasta 36x más rápido. Cero vulnerabilidades.',
     copyAria: 'Copiar comando de instalación',

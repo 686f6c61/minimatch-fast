@@ -107,7 +107,7 @@ minimatch('test', veryLong);  // TypeError: pattern too long`;
 <style>
   .security-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     margin-bottom: 1.5rem;
   }
